@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shackle: semicircle arc, kept inside the 66dp adaptive safe zone. -->
+    <path
+        android:pathData="M40,48 V38 A14,14 0 0 1 68,38 V48"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <!-- Body. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,46 H74 V76 Q74,80 70,80 H38 Q34,80 34,76 Z" />
+    <!-- Keyhole: round top and a short slot, cut out of the body. -->
+    <path
+        android:fillColor="#FF1F3A5F"
+        android:pathData="M54,53 A4,4 0 1 0 54,61 A4,4 0 1 0 54,53 Z M52,59 H56 V69 H52 Z" />
+</vector>

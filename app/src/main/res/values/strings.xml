@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DirLock</string>
+    <string name="add_folder">Add folder</string>
+    <string name="empty_title">No folders yet</string>
+    <string name="empty_body">Add a folder to protect its files with a password. Nothing changes until you lock it.</string>
+
+    <plurals name="file_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="encrypted_file_count">
+        <item quantity="one">%d encrypted file</item>
+        <item quantity="other">%d encrypted files</item>
+    </plurals>
+    <plurals name="encrypted_count">
+        <item quantity="one">%d encrypted</item>
+        <item quantity="other">%d encrypted</item>
+    </plurals>
+    <plurals name="not_yet_encrypted_count">
+        <item quantity="one">%d not encrypted</item>
+        <item quantity="other">%d not encrypted</item>
+    </plurals>
+    <plurals name="failed_file_count">
+        <item quantity="one">%d file could not be processed</item>
+        <item quantity="other">%d files could not be processed</item>
+    </plurals>
+    <plurals name="password_min_length">
+        <item quantity="one">At least %d character</item>
+        <item quantity="other">At least %d characters</item>
+    </plurals>
+    <plurals name="encrypted_summary">
+        <item quantity="one">%d file encrypted</item>
+        <item quantity="other">%d files encrypted</item>
+    </plurals>
+    <plurals name="decrypted_summary">
+        <item quantity="one">%d file decrypted</item>
+        <item quantity="other">%d files decrypted</item>
+    </plurals>
+
+    <string name="status_unlocked">Unlocked · %1$s</string>
+    <string name="status_locked">Locked · %1$s</string>
+    <string name="status_locked_partial">Locked · %1$s, %2$s</string>
+    <string name="status_unavailable">Unavailable</string>
+    <string name="status_checking">Checking…</string>
+    <string name="status_missing_key">%1$s but dirlock.key is missing: they cannot be unlocked without it</string>
+    <string name="status_interrupted_hint">A previous lock or unlock may have been interrupted. Unlock, or lock the remaining files.</string>
+    <string name="action_retry">Retry</string>
+    <string name="lock_without_key_title">Lock without the key file?</string>
+    <string name="lock_without_key_message">dirlock.key is missing, so the encrypted files in this folder cannot be opened with a password. A new key will be created with the password you enter next. It will not open the old files.</string>
+    <string name="action_create_new_key">Create new key</string>
+
+    <string name="action_lock">Lock</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_lock_new">Lock remaining files</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_show">Show</string>
+    <string name="action_hide">Hide</string>
+
+    <string name="lock_title">Lock folder</string>
+    <string name="lock_message">Every file in this folder is encrypted with this password, and the plain original is removed.</string>
+    <string name="lock_warning">There is no recovery if you forget this password. Do not delete the dirlock.key file in this folder: the encrypted files cannot be opened without it.</string>
+    <string name="unlock_title">Unlock folder</string>
+    <string name="unlock_message">Enter the password for this folder. Files are decrypted back to their original names.</string>
+    <string name="lock_new_title">Lock remaining files</string>
+    <string name="lock_new_message">Encrypts the plain files that were added to this folder since it was locked, using the same password.</string>
+    <string name="password_label">Password</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="password_mismatch">Passwords do not match</string>
+
+    <string name="remove_title">Remove folder from DirLock?</string>
+    <string name="remove_message">This only removes the folder from the app\'s list. No files are changed, and the folder stays locked or unlocked as it is.</string>
+
+    <string name="notification_channel_name">Folder operations</string>
+    <string name="notification_progress">%1$s · %2$d of %3$s</string>
+    <string name="op_lock">Locking folder</string>
+    <string name="op_unlock">Unlocking folder</string>
+    <string name="progress_files">%1$s of %2$s</string>
+    <string name="progress_current">Current file: %1$s</string>
+    <string name="progress_cancelling">Cancelling after the current file…</string>
+    <string name="progress_background">Keeps running if you leave the app. If it is interrupted, run the same action again to continue.</string>
+
+    <string name="result_title_done">Done</string>
+    <string name="result_title_cancelled">Cancelled</string>
+    <string name="result_title_partial">Some files failed</string>
+    <string name="result_title_error">Could not finish</string>
+    <string name="result_lock_success">Folder locked. %1$s.</string>
+    <string name="result_unlock_success">Folder unlocked. %1$s.</string>
+    <string name="result_cancelled">Stopped after %1$s. Run the same action again to resume; files already done are skipped.</string>
+    <string name="result_partial">%1$s done, %2$s:</string>
+
+    <string name="error_wrong_password">The password is wrong.</string>
+    <string name="error_unsupported_storage">This storage cannot keep exact file names or rename and delete files, which DirLock needs.</string>
+    <string name="error_not_locked">This folder is not locked.</string>
+    <string name="error_corrupt">A file or the dirlock.key file is damaged, so the operation was stopped.</string>
+    <string name="error_io">The folder could not be read or written. Files already processed are kept. Check that the folder is still connected, then run the same action again to continue.</string>
+    <string name="error_unexpected">Something went wrong.</string>
+    <string name="error_add_folder">That folder could not be added.</string>
+    <string name="error_remove_folder">The folder could not be removed from the list.</string>
+</resources>
