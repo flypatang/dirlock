@@ -68,7 +68,8 @@ with no Android dependency; `:app` is the Compose UI and the Storage Access Fram
 ## Limits
 
 - No password change yet.
-- No release build is published; build it yourself or take the debug APK from CI.
+- Signed release APKs are attached to the [GitHub Releases](https://github.com/flypatang/dirlock/releases)
+  page. [RELEASING.md](RELEASING.md) explains how they are signed and how to check a download.
 - Tested on emulators (Android 8 and 16) with internal storage. Cloud storage providers in the
   folder picker are untested and may be refused.
 - A file edited by another app while it is being encrypted may lose that edit.

@@ -1,0 +1,43 @@
+name: Release
+
+# Runs when a version tag is pushed. It checks the tag, runs the tests, proves the release
+# build compiles and leaves a DRAFT release. It never signs and never publishes: the signing
+# key exists only on the maintainer's machine (RELEASING.md), where scripts/release.sh adds
+# the signed APK and publishes the draft.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the version in gradle.properties
+        run: |
+          version="$(sed -n 's/^dirlock\.versionName=//p' gradle.properties)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match dirlock.versionName=$version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tests
+        run: ./gradlew :core:test
+      - name: Release build compiles (unsigned, not published)
+        run: ./gradlew :app:assembleRelease
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+              --title "DirLock $VERSION" --generate-notes

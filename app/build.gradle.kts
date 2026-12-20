@@ -14,14 +14,31 @@ android {
         applicationId = "cc.loglevel.dirlock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // The release version lives in gradle.properties; the release workflow checks the tag against it.
+        versionCode = providers.gradleProperty("dirlock.versionCode").get().toInt()
+        versionName = providers.gradleProperty("dirlock.versionName").get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // The release key never lives in the repository. Signing is configured only when the
+    // environment names a keystore; without it `assembleRelease` produces an unsigned APK.
+    val keystorePath = providers.environmentVariable("DIRLOCK_KEYSTORE").orNull
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = providers.environmentVariable("DIRLOCK_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("DIRLOCK_KEY_ALIAS").orElse("dirlock").get()
+                keyPassword = providers.environmentVariable("DIRLOCK_KEY_PASSWORD")
+                    .orElse(providers.environmentVariable("DIRLOCK_KEYSTORE_PASSWORD")).get()
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
